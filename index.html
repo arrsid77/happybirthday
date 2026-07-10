@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>A Gift, For You</title>
+
+<!-- Typography: Inter for body/UI, Poppins for display headings -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ============================================= -->
+<!-- SCREEN 0 — INTRO / GIFT OPENING                -->
+<!-- ============================================= -->
+<section id="intro-screen" class="intro-screen" aria-label="Gift opening screen">
+  <div class="intro-glow"></div>
+
+  <div class="gift-scene">
+    <div class="gift-box" id="giftBox">
+      <div class="gift-lid-left"></div>
+      <div class="gift-lid-right"></div>
+      <div class="gift-base"></div>
+      <div class="gift-ribbon-v"></div>
+      <div class="gift-ribbon-h"></div>
+      <div class="gift-glow"></div>
+    </div>
+  </div>
+
+  <p class="intro-text">A gift is waiting for you.</p>
+  <button id="openGiftBtn" class="btn-primary" type="button">
+    <span>Open Gift</span>
+  </button>
+
+  <!-- Confetti canvas, used only briefly after opening -->
+  <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+</section>
+
+<!-- ============================================= -->
+<!-- MAIN EXPERIENCE (hidden until gift opens)      -->
+<!-- ============================================= -->
+<div id="mainSite" class="main-site" hidden>
+
+  <!-- floating music player, visible while scrolling -->
+  <div class="music-player" id="musicPlayer" aria-label="Background music player">
+    <button id="playPauseBtn" class="mp-toggle" type="button" aria-label="Play or pause music">
+      <svg id="iconPlay" viewBox="0 0 24 24" width="16" height="16"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+      <svg id="iconPause" viewBox="0 0 24 24" width="16" height="16" hidden><path d="M6 5h4v14H6zM14 5h4v14h-4z" fill="currentColor"/></svg>
+    </button>
+    <div class="mp-info">
+      <span class="mp-title" id="mpTitle">Song Title</span>
+      <div class="mp-bar"><div class="mp-bar-fill" id="mpBarFill"></div></div>
+    </div>
+    <input type="range" id="volumeSlider" class="mp-volume" min="0" max="1" step="0.01" value="0.6" aria-label="Volume" />
+    <audio id="bgAudio" loop preload="none"></audio>
+  </div>
+
+  <!-- ============================================= -->
+  <!-- SECTION 1 — HERO                               -->
+  <!-- ============================================= -->
+  <section class="hero" id="hero">
+    <div class="hero-bg"></div>
+    <p class="eyebrow reveal">A story, just for you</p>
+    <h1 class="hero-title reveal" id="heroName">Happy Birthday, Juno</h1>
+    <p class="hero-subtitle reveal">Some moments deserve more than just words.</p>
+    <button class="btn-secondary reveal" id="beginBtn" type="button">
+      <span>Begin</span>
+      <svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="scroll-hint reveal" aria-hidden="true">
+      <span class="scroll-line"></span>
+    </div>
+  </section>
+
+  <!-- ============================================= -->
+  <!-- SECTION 2 — MEMORY TIMELINE                    -->
+  <!-- ============================================= -->
+  <section class="timeline-section" id="timeline">
+    <h2 class="section-title reveal">A Timeline of Us</h2>
+    <p class="section-subtitle reveal">Every year, a little more to remember.</p>
+
+    <div class="timeline" id="timelineTrack">
+      <!-- Timeline cards injected by script.js from CONFIG.timeline -->
+    </div>
+  </section>
+
+  <!-- ============================================= -->
+  <!-- SECTION 3 — PHOTO GALLERY                      -->
+  <!-- ============================================= -->
+  <section class="gallery-section" id="gallery">
+    <h2 class="section-title reveal">Moments Worth Keeping</h2>
+    <p class="section-subtitle reveal">A quiet collection of days that mattered.</p>
+
+    <div class="gallery-grid" id="galleryGrid">
+      <!-- Gallery images injected by script.js from CONFIG.gallery -->
+    </div>
+  </section>
+
+  <!-- fullscreen lightbox for gallery -->
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close preview">&times;</button>
+    <img id="lightboxImg" src="" alt="" />
+  </div>
+
+  <!-- ============================================= -->
+  <!-- SECTION 4 — LETTER                             -->
+  <!-- ============================================= -->
+  <section class="letter-section" id="letter">
+    <h2 class="section-title reveal">A Letter, Sealed With Time</h2>
+    <p class="section-subtitle reveal">Open it when you're ready.</p>
+
+    <div class="envelope-wrap reveal">
+      <div class="envelope" id="envelope">
+        <div class="envelope-back"></div>
+        <div class="envelope-letter" id="envelopeLetter"></div>
+        <div class="envelope-flap"></div>
+      </div>
+      <p class="envelope-hint" id="envelopeHint">Click to open</p>
+    </div>
+
+    <div class="letter-text-wrap" id="letterTextWrap" hidden>
+      <p class="letter-text" id="letterText"></p>
+    </div>
+  </section>
+
+  <!-- ============================================= -->
+  <!-- SECTION 5 — FINAL MESSAGE                      -->
+  <!-- ============================================= -->
+  <section class="final-section" id="final">
+    <div class="final-image-wrap reveal">
+      <img id="finalImage" src="" alt="" class="final-image" />
+    </div>
+    <h2 class="final-title reveal">Happy Birthday <span class="heart">❤</span></h2>
+    <p class="final-subtitle reveal">Thank you for being part of this story.</p>
+    <button class="btn-secondary reveal" id="videoBtn" type="button" hidden>
+      <span>Watch the video</span>
+    </button>
+    <p class="final-signature reveal" id="finalSignature">— With love</p>
+  </section>
+
+  <!-- video modal -->
+  <div class="video-modal" id="videoModal" hidden>
+    <button class="lightbox-close" id="videoClose" aria-label="Close video">&times;</button>
+    <video id="videoPlayer" controls playsinline></video>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
